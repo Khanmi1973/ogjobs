@@ -150,8 +150,10 @@ def _word(needle, haystack, allow_iso=True):
     if iso:
         if not allow_iso:
             return False
-        return re.search(r"(?:^|,)\s*%s\s*(?=,|$)" % re.escape(iso.group(1)),
-                         haystack) is not None
+        code = re.escape(iso.group(1))
+            # SuccessFactors also writes locations as "QA Onshore" / "QA Offshore".
+            return re.search(r"(?:^|,)\s*%s\s*(?=,|$)|(?:^|\s)%s\s+(?:onshore|offshore)\b"
+                             % (code, code), haystack) is not None
     return re.search(r"(?<![a-z0-9])%s(?![a-z0-9])" % re.escape(needle), haystack) is not None
 
 
