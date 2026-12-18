@@ -29,6 +29,8 @@ COUNTRIES = {
                  "faihaa", "khor al zubair", "umm qasr", " iq,", "(iq)"],
         "Yemen": ["yemen", "sanaa", "aden", "mukalla", " ye,", "(ye)"],
         "Jordan": ["jordan", "amman", "aqaba", " jo,", "(jo)"],
+        "Syria": ["syria", "syrian", "al-hasakah", "hasakah", "damascus", "aleppo",
+                  "homs", "deir ez-zor", "raqqa", " sy,", "(sy)"],
     },
     "Africa": {
         "Angola": ["angola", "luanda", "cabinda", "soyo", "lobito", "benguela", "malongo",
