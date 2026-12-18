@@ -459,6 +459,16 @@
       ],
       "max_pages": 6,
       "enabled": true
+    },
+    {
+      "_verified": "Confirmed live 2026-12-18: probe returned 8 jobs, all HKN Syria Fields, Al-Hasakah, Syria. Plain links page, no ATS.",
+      "id": "hknsyria",
+      "company": "HKN Energy (Syria)",
+      "adapter": "links",
+      "urls": [
+        "https://hknsyria.com/Careers/Index"
+      ],
+      "enabled": true
     }
   ]
 }
