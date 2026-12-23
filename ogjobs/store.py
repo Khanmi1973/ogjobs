@@ -148,7 +148,9 @@ class Store:
             sql += " AND last_seen >= ?"
             args.append(since)
         if new_only:
-            sql += " AND first_seen >= (SELECT COALESCE(MAX(started),'') FROM runs)"
+            # Same 24-hour window the dashboard flags as new (see pipeline).
+            sql += (" AND first_seen >= (SELECT COALESCE("
+                    "datetime(MAX(started), '-24 hours'),'') FROM runs)")
         if min_score is not None:
             sql += " AND score >= ?"
             args.append(min_score)
