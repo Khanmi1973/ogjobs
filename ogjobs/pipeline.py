@@ -222,9 +222,21 @@ class Runner:
         os.makedirs(out_dir, exist_ok=True)
         rows = self.store.query(min_score=min_score, source=source, country=country,
                                 limit=limit, new_only=new_only)
+        # "New" means first seen in the 24 hours up to the latest scan, not
+        # only during that scan: scans run every few hours and an overnight
+        # scan often finds nothing, which used to wipe yesterday's new jobs
+        # off the dashboard and show a misleading 0.
         last = self.store.last_run_started()
+        cutoff = ""
+        if last:
+            from datetime import datetime, timedelta
+            try:
+                cutoff = (datetime.strptime(last, "%Y-%m-%d %H:%M:%S")
+                          - timedelta(hours=24)).strftime("%Y-%m-%d %H:%M:%S")
+            except ValueError:
+                cutoff = last
         for r in rows:
-            r["_new"] = bool(last and r.get("first_seen", "") >= last)
+            r["_new"] = bool(cutoff and r.get("first_seen", "") >= cutoff)
         meta = {"sources_run": len(self.pick()), "hosted_url": hosted_url}
         paths = [
             report.write_html(rows, os.path.join(out_dir, index_name), meta),
