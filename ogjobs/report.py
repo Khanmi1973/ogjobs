@@ -277,7 +277,7 @@ def build_html(jobs, meta=None, live=False):
              % (datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"), meta.get("sources_run", len(sources))),
              '<div class="stats">',
              '<div class="stat"><b>%d</b><span>matches</span></div>' % len(jobs),
-             '<div class="stat"><b>%d</b><span>new this run</span></div>' % new_count,
+             '<div class="stat"><b>%d</b><span>new in last 24h</span></div>' % new_count,
              '<div class="stat"><b>%d</b><span>countries</span></div>' % len(countries),
              '<div class="stat"><b>%d</b><span>companies</span></div>' % len(sources),
              "</div>",
