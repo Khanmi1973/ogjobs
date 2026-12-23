@@ -234,7 +234,7 @@ def build_parser():
     r.set_defaults(func=cmd_run)
 
     rp = sub.add_parser("report", help="rebuild the report from stored jobs")
-    rp.add_argument("--new", action="store_true", help="only jobs first seen in the latest run")
+    rp.add_argument("--new", action="store_true", help="only jobs first seen in the 24 hours up to the latest run")
     rp.add_argument("--min-score", type=int, default=None)
     rp.add_argument("--source", "-s", action="append")
     rp.add_argument("--country", "-c")
