@@ -113,7 +113,7 @@ function sort(){
 sortBy.addEventListener('change',sort);
 document.querySelectorAll('.toggle').forEach(b=>b.addEventListener('click',
   ()=>b.closest('.job').classList.toggle('open')));
-apply();
+sort();apply();
 """
 
 # Only injected by the live server - the static file has nothing to talk to.
@@ -277,7 +277,7 @@ def build_html(jobs, meta=None, live=False):
              % (datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"), meta.get("sources_run", len(sources))),
              '<div class="stats">',
              '<div class="stat"><b>%d</b><span>matches</span></div>' % len(jobs),
-             '<div class="stat"><b>%d</b><span>new in last 24h</span></div>' % new_count,
+             '<div class="stat"><b>%d</b><span>new this run</span></div>' % new_count,
              '<div class="stat"><b>%d</b><span>countries</span></div>' % len(countries),
              '<div class="stat"><b>%d</b><span>companies</span></div>' % len(sources),
              "</div>",
@@ -303,8 +303,8 @@ def build_html(jobs, meta=None, live=False):
              '<option value="30">Last month</option>'
              '<option value="90">Last 3 months</option>'
              '</select>',
-             '<select id="sortby"><option value="score">Sort: best match</option>'
-             '<option value="date">Sort: newest</option></select>',
+             '<select id="sortby"><option value="date" selected>Sort: newest first</option>'
+             '<option value="score">Sort: best match</option></select>',
              '<label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)">'
              '<input type="checkbox" id="onlynew" style="width:auto"> new only</label>',
              "</div>",
@@ -323,6 +323,10 @@ def build_html(jobs, meta=None, live=False):
         date_fresh = date_age is not None and date_age <= 7
         is_new = bool(j.get("is_new") or j.get("_new"))
         chips = []
+        seen_day = (j.get("first_seen") or "")[:10]
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        if seen_day == today:
+            chips.append('<span class="chip new">TODAY</span>')
         if is_new:
             chips.append('<span class="chip new">NEW</span>')
         for c in (j.get("countries") or "").split(","):
@@ -343,7 +347,7 @@ def build_html(jobs, meta=None, live=False):
             '<div class="chips">%s</div>%s</div>'
             % (_e(j.get("source")), _e(j.get("company") or j.get("source")),
                _e(j.get("countries")), _e(j.get("score")),
-               _e(date_iso), "" if date_age is None else date_age,
+               _e((j.get("first_seen") or date_iso or "")[:10]), "" if date_age is None else date_age,
                1 if is_new else 0, _e(hay),
                _e(j.get("score")), _e(j.get("url")), _e(j.get("title")),
                _e(j.get("company")), _e(j.get("location") or "location not stated"),
